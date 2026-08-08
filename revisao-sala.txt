@@ -1,0 +1,69 @@
+def adicionar(estoque):
+  print("\n==Adicionar==\n")
+  chave=input("Item: ")
+  valor=int(input("Quantidade: "))
+
+  if chave in estoque:
+    print("Item já existe!")
+    return
+  else:
+    estoque[chave] = valor
+    print("Item adicionado.")
+    return
+
+def remover(estoque):
+  print("\n==Remover==\n")
+  chave=input("Item: ")
+
+  if chave in estoque:
+    estoque.pop(chave)
+    print("Item removido.")
+    return
+  elif estoque=={}:
+    print("Estoque vazio.")
+    return
+  else:
+    print("Item não encontrado.")
+    return
+
+def listar(estoque):
+  print("\n==Listar==\n")
+  if estoque=={}:
+   print("Estoque vazio.")
+   return
+  else:
+    for indice, item in enumerate(estoque.items(), start=1):
+      chave, valor = item
+      print(f"{indice}. {chave}: {valor}")
+    return
+
+
+def main():
+  estoque={"caneta azul":10,"caderno":10, "lapis":40}
+ 
+  while True:
+    print("\n==Menu==\n")
+
+    print("1 - Adicionar Item")
+    print("2 - Remover Item")
+    print("3 - Listar")
+    print("4 - Sair")
+
+    op = input("Escolha uma opção: ")
+
+    match op:
+      case "1":
+        adicionar(estoque)
+        print(estoque)
+      case "2":
+        remover(estoque)
+      case "3":
+        listar(estoque)
+      case "4":
+        print("Saindo do programa...\n")
+        break
+      case _:
+        print("Opção inválida!")
+   
+
+main()  
