@@ -1,0 +1,98 @@
+#função para listar todo o estoque por ordem alfabética e enumerada
+def mostrar(dicLivros):
+	print("===Mostrar===")
+	for indice, (titulo, quantidade) in enumerate(sorted(dicLivros.items()), start=1):
+		print(f"{indice} - Livro: {titulo} | Qtde: {quantidade}")
+
+#função para consultar quantidade do livro no estoque pelo nome
+def consultar(dicLivros):
+	print("===Consultar===")
+	titulo = input("Título do livro:").lower().strip()
+	if titulo not in dicLivros:
+		print("Livro não encontrado no estoque.\n")
+		return
+	else:
+		quantidade = dicLivros[titulo]
+		print(f"Livro: {titulo} | Qtde disponível: {quantidade}\n")
+		return	
+
+#função para remover item do dicionário de estoque da livraria
+def remover(dicLivros):
+	print("===Remover===")
+	titulo = input("Título do livro: ").lower().strip()
+	if titulo not in dicLivros:
+		print("Livro não cadastrado.\n")
+		return
+	else:
+		if dicLivros[titulo] == 0:
+			print("Estoque zerado para este título.\n")
+			return
+		else: 
+			quantidade = int(input("Quantidade: "))
+			if quantidade > dicLivros[titulo]:
+				print("Quantidade atual insuficiente.\n")
+				return
+			else:
+				dicLivros[titulo] -= quantidade
+				print(f"Quantidade atualizada: {dicLivros[titulo]}.\n")
+
+#função para adicionar item no dicionário de estoque da livraria
+def adicionar(dicLivros):
+	print("===Adicionar===")
+	titulo = input("Título do livro: ").lower().strip()
+	quantidade = int(input("Quantidade: "))
+
+	dicLivros[titulo] = quantidade
+
+	if titulo in dicLivros:
+		dicLivros[titulo] += quantidade
+		print(f"Livro '{titulo}' adicionado ao estoque.\n")
+	else:
+		dicLivros[titulo] = quantidade
+		print(f"Livro '{titulo}' adicionado ao estoque.\n")
+		
+#função para menu em looping
+def menu(dicLivros):
+ 
+	while True:
+		print("\n===Menu da Livraria==")
+		print("1 - Adicionar livro")
+		print("2 - Remover livro")
+		print("3 - Consultar quantidade")
+		print("4 - Visualizar acervo")
+		print("5 - Sair")
+
+		op=input("Escolha uma opção: ")
+
+		if op == '1':
+				adicionar(dicLivros)
+		elif op == '2':
+				remover(dicLivros)
+		elif op == '3':
+				consultar(dicLivros)
+		elif op == '4':
+				mostrar(dicLivros)
+		elif op == '5':
+			print("Saindo...")
+			break
+		else:
+			print("Opção inválida.\n")
+
+#função com banco de dados para rodar o programa
+def main():
+    dicLivros = {
+        "assassinato no expresso oriente": 12,
+        "morte no nilo": 8,
+        "o caso dos dez negrinhos": 15,
+        "um corpo na biblioteca": 6,
+        "a casa torta": 10,
+        "o assassinato de roger ackroyd": 9,
+        "os crimes abc": 7,
+        "convite para um homicidio": 5,
+        "a noite das bruxas": 4,
+        "cai o pano": 11
+    }
+    menu(dicLivros)
+
+if __name__ == "__main__":
+    main()
